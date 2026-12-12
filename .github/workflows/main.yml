@@ -66,8 +66,15 @@ jobs:
 
         for kt in glob.glob("**/*.kt", recursive=True):
             code = open(kt).read()
-            if "rememberSaveable" in code and "androidx.compose.runtime.saveable.rememberSaveable" not in code:
-                code = re.sub(r"(package\s+[\w.]+)", r"\1\nimport androidx.compose.runtime.saveable.rememberSaveable", code, count=1)
+            imports = []
+            if "rememberSaveable" in code and "rememberSaveable" not in code.split("class ")[0].split("fun ")[0]:
+                imports.append("import androidx.compose.runtime.saveable.rememberSaveable")
+            if "MutableInteractionSource" in code and "interaction.MutableInteractionSource" not in code:
+                imports.append("import androidx.compose.foundation.interaction.MutableInteractionSource")
+            if "collectIsPressedAsState" in code and "interaction.collectIsPressedAsState" not in code:
+                imports.append("import androidx.compose.foundation.interaction.collectIsPressedAsState")
+            if imports:
+                code = re.sub(r"(package\s+[\w.]+)", r"\1\n" + "\n".join(imports), code, count=1)
             open(kt, "w").write(code)
         '
 
@@ -90,6 +97,6 @@ jobs:
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: app-debug
+        name: BatmanTraining-APK
         path: ${{ env.ANDROID_DIR }}/app/build/outputs/apk/debug/app-debug.apk
         
