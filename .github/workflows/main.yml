@@ -47,12 +47,12 @@ jobs:
         run: |
           set -e
 
-          if [ ! -f BatmanTraining.zip ]; then
+          if [ ! -f TRAINING-fixed-project.zip ]; then
             echo "BatmanTraining.zip not found!"
             exit 1
           fi
 
-          unzip -o BatmanTraining.zip -d extracted
+          unzip -o TRAINING-fixed-project.zip -d extracted
 
           if [ ! -f extracted/BatmanTraining/settings.gradle.kts ]; then
             echo "Android project not found in archive"
