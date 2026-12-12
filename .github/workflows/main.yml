@@ -67,11 +67,11 @@ jobs:
         for kt in glob.glob("**/*.kt", recursive=True):
             code = open(kt).read()
             imports = []
-            if "rememberSaveable" in code and "rememberSaveable" not in code.split("class ")[0].split("fun ")[0]:
+            if "rememberSaveable" in code and "import androidx.compose.runtime.saveable.rememberSaveable" not in code:
                 imports.append("import androidx.compose.runtime.saveable.rememberSaveable")
-            if "MutableInteractionSource" in code and "interaction.MutableInteractionSource" not in code:
+            if "MutableInteractionSource" in code and "import androidx.compose.foundation.interaction.MutableInteractionSource" not in code:
                 imports.append("import androidx.compose.foundation.interaction.MutableInteractionSource")
-            if "collectIsPressedAsState" in code and "interaction.collectIsPressedAsState" not in code:
+            if "collectIsPressedAsState" in code and "import androidx.compose.foundation.interaction.collectIsPressedAsState" not in code:
                 imports.append("import androidx.compose.foundation.interaction.collectIsPressedAsState")
             if imports:
                 code = re.sub(r"(package\s+[\w.]+)", r"\1\n" + "\n".join(imports), code, count=1)
