@@ -22,7 +22,7 @@ jobs:
         fi
         echo "ANDROID_DIR=${ANDROID_DIR:-.}" >> $GITHUB_ENV
 
-    - name: Fix Gradle, AndroidX, MultiDex and Conflicts
+    - name: Fix Gradle, AndroidX, MultiDex and Missing Imports
       working-directory: ${{ env.ANDROID_DIR }}
       run: |
         echo "android.useAndroidX=true" >> gradle.properties
@@ -66,7 +66,8 @@ jobs:
 
         for kt in glob.glob("**/*.kt", recursive=True):
             code = open(kt).read()
-            code = re.sub(r"\{\s*isReady\s*->", "{ val isReady = true;", code)
+            if "rememberSaveable" in code and "androidx.compose.runtime.saveable.rememberSaveable" not in code:
+                code = re.sub(r"(package\s+[\w.]+)", r"\1\nimport androidx.compose.runtime.saveable.rememberSaveable", code, count=1)
             open(kt, "w").write(code)
         '
 
