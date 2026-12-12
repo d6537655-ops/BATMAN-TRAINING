@@ -81,9 +81,9 @@ jobs:
       run: |
         if [ -f "gradlew" ]; then
           chmod +x gradlew
-          ./gradlew assembleDebug > build.log 2>&1 || (grep -A 25 "What went wrong:" build.log; exit 1)
+          ./gradlew assembleDebug > build.log 2>&1 || (grep -E "^e: " build.log | head -n 30; exit 1)
         else
-          gradle assembleDebug > build.log 2>&1 || (grep -A 25 "What went wrong:" build.log; exit 1)
+          gradle assembleDebug > build.log 2>&1 || (grep -E "^e: " build.log | head -n 30; exit 1)
         fi
 
     - name: Upload APK
